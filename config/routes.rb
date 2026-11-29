@@ -1,6 +1,7 @@
 Rails.application.routes.draw do
   devise_for :users
   root "books#index"
+  get "up" => "rails/health#show", as: :rails_health_check
 
   resources :books, only: %i[index show] do
     resources :reviews, only: %i[create destroy]

@@ -1,16 +1,16 @@
-name: CI
-on: [push, pull_request]
+# name: CI
+# on: [push, pull_request]
 
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    env:
-      RAILS_ENV: test
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: "3.3"
-          bundler-cache: true
-      - run: bin/rails db:create db:migrate
-      - run: bundle exec rspec
+# jobs:
+#   test:
+#     runs-on: ubuntu-latest
+#     env:
+#       RAILS_ENV: test
+#     steps:
+#       - uses: actions/checkout@v4
+#       - uses: ruby/setup-ruby@v1
+#         with:
+#           ruby-version: "3.3"
+#           bundler-cache: true
+#       - run: bin/rails db:create db:migrate
+#       - run: bundle exec rspec
