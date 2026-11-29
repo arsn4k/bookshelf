@@ -1,0 +1,12 @@
+<div class="row justify-content-center"><div class="col-md-6 col-lg-5">
+  <h1 class="h2 section-title"><%= t("auth.new_password_title") %></h1>
+  <div class="card"><div class="card-body">
+    <%= errors_for resource %>
+    <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :put }) do |f| %>
+      <%= f.hidden_field :reset_password_token %>
+      <div class="mb-3"><%= f.label :password, t("auth.new_password"), class: "form-label" %><%= f.password_field :password, autocomplete: "new-password", class: "form-control" %></div>
+      <div class="mb-3"><%= f.label :password_confirmation, t("auth.password_confirmation"), class: "form-label" %><%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-control" %></div>
+      <%= f.submit t("auth.change_password"), class: "btn btn-primary" %>
+    <% end %>
+  </div></div>
+</div></div>

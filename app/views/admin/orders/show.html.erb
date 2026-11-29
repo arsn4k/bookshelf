@@ -1,0 +1,15 @@
+<%= render "admin/shared/menu" %>
+<h1 class="h3 mb-3"><%= t("orders.order_n", id: @order.id) %></h1>
+<p><%= t("admin.orders.customer") %>: <%= @order.user.name %> (<%= @order.user.email %>), <%= t("orders.phone") %>: <%= @order.phone %><br>
+   <%= t("orders.delivery") %>: <%= delivery_label(@order.delivery_method) %> <%= @order.address %> <%= @order.branch %><br>
+   <%= t("orders.payment") %>: <%= payment_label(@order.payment_method) %></p>
+<ul>
+  <% @order.order_items.each do |i| %>
+    <li><%= i.book.title %> × <%= i.quantity %> = <%= money(i.subtotal) %></li>
+  <% end %>
+</ul>
+<p class="fw-bold"><%= t("cart.total") %> <span class="price"><%= money(@order.total) %></span></p>
+<%= form_with model: @order, url: admin_order_path(@order), method: :patch, class: "d-flex gap-2" do |f| %>
+  <%= f.select :status, Order.statuses.keys.map { |s| [status_label(s), s] }, { selected: @order.status }, class: "form-select", style: "width:220px" %>
+  <%= f.submit t("admin.orders.update_status"), class: "btn btn-primary" %>
+<% end %>

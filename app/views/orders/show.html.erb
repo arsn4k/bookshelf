@@ -1,0 +1,25 @@
+<% content_for :title, t("orders.order_n", id: @order.id) %>
+<h1 class="h2 section-title"><%= t("orders.order_n", id: @order.id) %></h1>
+<p><%= t("orders.status") %>: <span class="badge-status"><%= status_label(@order.status) %></span></p>
+<p><%= t("orders.delivery") %>: <%= delivery_label(@order.delivery_method) %>
+  <% if @order.delivery_courier? %>— <%= @order.address %><% end %>
+  <% if @order.delivery_post_office? %>— <%= @order.branch %><% end %><br>
+   <%= t("orders.payment") %>: <%= payment_label(@order.payment_method) %><br>
+   <%= t("orders.phone") %>: <%= @order.phone %></p>
+<div class="card mb-3"><div class="card-body p-2 p-md-3">
+  <table class="table mb-0">
+    <thead><tr><th><%= t("cart.book") %></th><th><%= t("cart.price") %></th><th><%= t("cart.quantity") %></th><th><%= t("cart.sum") %></th></tr></thead>
+    <tbody>
+      <% @order.order_items.each do |item| %>
+        <tr><td><%= item.book.title %></td><td><%= money(item.unit_price) %></td><td><%= item.quantity %></td><td><%= money(item.subtotal) %></td></tr>
+      <% end %>
+    </tbody>
+    <tfoot>
+      <tr><td colspan="3" class="text-end"><%= t("orders.delivery_cost") %></td><td><%= money(@order.delivery_cost) %></td></tr>
+      <tr class="fw-bold"><td colspan="3" class="text-end"><%= t("cart.total") %></td><td class="price"><%= money(@order.total) %></td></tr>
+    </tfoot>
+  </table>
+</div></div>
+<% if @order.pending? && @order.payment_card? %>
+  <%= link_to t("orders.go_pay"), payment_order_path(@order), class: "btn btn-success" %>
+<% end %>

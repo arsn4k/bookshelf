@@ -1,0 +1,21 @@
+<% content_for :title, t("nav.my_orders") %>
+<h1 class="h2 section-title"><%= t("nav.my_orders") %></h1>
+<% if @orders.empty? %>
+  <p class="text-secondary"><%= t("orders.none") %></p>
+<% else %>
+  <div class="card"><div class="card-body p-2 p-md-3">
+    <table class="table mb-0">
+      <thead><tr><th><%= t("orders.number") %></th><th><%= t("orders.date") %></th><th><%= t("orders.status") %></th><th><%= t("orders.total") %></th></tr></thead>
+      <tbody>
+        <% @orders.each do |o| %>
+          <tr>
+            <td><%= link_to "№#{o.id}", o %></td>
+            <td><%= l(o.created_at, format: :short) %></td>
+            <td><span class="badge-status"><%= status_label(o.status) %></span></td>
+            <td><%= money(o.total) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div></div>
+<% end %>

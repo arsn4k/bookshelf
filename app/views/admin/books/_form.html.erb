@@ -1,0 +1,31 @@
+<%= errors_for book %>
+<div class="card"><div class="card-body">
+<%= form_with model: [:admin, book] do |f| %>
+  <div class="row g-3">
+    <div class="col-md-8"><%= f.label :title, t("admin.books.title"), class: "form-label" %><%= f.text_field :title, class: "form-control" %></div>
+    <div class="col-md-4"><%= f.label :author_id, t("admin.books.author"), class: "form-label" %>
+      <%= f.collection_select :author_id, Author.order(:name), :id, :name, { prompt: t("admin.books.choose_author") }, class: "form-select" %></div>
+    <div class="col-md-4"><%= f.label :isbn, t("book.isbn"), class: "form-label" %><%= f.text_field :isbn, class: "form-control" %></div>
+    <div class="col-md-2"><%= f.label :price, t("admin.books.price_uah"), class: "form-label" %><%= f.number_field :price, step: 0.01, class: "form-control" %></div>
+    <div class="col-md-2"><%= f.label :stock, t("admin.books.stock"), class: "form-label" %><%= f.number_field :stock, class: "form-control" %></div>
+    <div class="col-md-4"><%= f.label :publisher, t("book.publisher"), class: "form-label" %><%= f.text_field :publisher, class: "form-control" %></div>
+    <div class="col-md-3"><%= f.label :year, t("book.year"), class: "form-label" %><%= f.number_field :year, class: "form-control" %></div>
+    <div class="col-md-3"><%= f.label :language, t("book.language"), class: "form-label" %><%= f.text_field :language, class: "form-control" %></div>
+    <div class="col-md-3"><%= f.label :pages, t("book.pages"), class: "form-label" %><%= f.number_field :pages, class: "form-control" %></div>
+    <div class="col-md-3"><%= f.label :cover, t("admin.books.cover"), class: "form-label" %><%= f.file_field :cover, accept: "image/*", class: "form-control" %></div>
+    <div class="col-12"><%= f.label :description, t("admin.books.description"), class: "form-label" %><%= f.text_area :description, rows: 5, class: "form-control" %></div>
+    <div class="col-12">
+      <strong><%= t("book.categories") %>:</strong>
+      <div class="d-flex flex-wrap gap-3 mt-1">
+        <%= f.collection_check_boxes :category_ids, Category.order(:name), :id, :name do |cb| %>
+          <label class="form-check-label"><%= cb.check_box(class: "form-check-input") %> <%= cb.text %></label>
+        <% end %>
+      </div>
+    </div>
+  </div>
+  <div class="mt-4">
+    <%= f.submit t("common.save"), class: "btn btn-primary" %>
+    <%= link_to t("common.cancel"), admin_books_path, class: "btn btn-link" %>
+  </div>
+<% end %>
+</div></div>

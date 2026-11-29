@@ -1,0 +1,16 @@
+<% content_for :title, t("auth.log_in") %>
+<div class="row justify-content-center"><div class="col-md-6 col-lg-5">
+  <h1 class="h2 section-title"><%= t("auth.log_in") %></h1>
+  <div class="card"><div class="card-body">
+    <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+      <div class="mb-3"><%= f.label :email, t("auth.email"), class: "form-label" %><%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control" %></div>
+      <div class="mb-3"><%= f.label :password, t("auth.password"), class: "form-label" %><%= f.password_field :password, autocomplete: "current-password", class: "form-control" %></div>
+      <div class="form-check mb-3"><%= f.check_box :remember_me, class: "form-check-input" %><%= f.label :remember_me, t("auth.remember_me"), class: "form-check-label" %></div>
+      <%= f.submit t("auth.submit_login"), class: "btn btn-primary" %>
+    <% end %>
+  </div></div>
+  <p class="mt-3">
+    <%= link_to t("nav.register"), new_registration_path(resource_name) %> ·
+    <%= link_to t("auth.forgot"), new_password_path(resource_name) %>
+  </p>
+</div></div>

@@ -1,0 +1,34 @@
+uk:
+  activerecord:
+    attributes:
+      user:
+        name: "Ім'я"
+        phone: "Телефон"
+        email: "E-mail"
+        password: "Пароль"
+        password_confirmation: "Підтвердження пароля"
+      author:
+        name: "Ім'я автора"
+      category:
+        name: "Назва категорії"
+      book:
+        title: "Назва"
+        isbn: "ISBN"
+        price: "Ціна"
+        stock: "Залишок"
+        author: "Автор"
+      review:
+        rating: "Оцінка"
+        body: "Текст відгуку"
+        user_id: "Ви"
+      order:
+        phone: "Телефон"
+        address: "Адреса"
+        branch: "Відділення"
+        delivery_method: "Спосіб доставки"
+        payment_method: "Спосіб оплати"
+      contact_message:
+        name: "Ім'я"
+        email: "E-mail"
+        subject: "Тема"
+        body: "Повідомлення"

@@ -1,0 +1,22 @@
+<%= render "admin/shared/menu" %>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0"><%= t("admin.menu.books") %></h1>
+  <%= link_to t("admin.books.add"), new_admin_book_path, class: "btn btn-primary" %>
+</div>
+<div class="card"><div class="card-body p-2 p-md-3">
+  <table class="table table-sm align-middle mb-0">
+    <thead><tr><th><%= t("admin.books.title") %></th><th><%= t("admin.books.author") %></th><th><%= t("cart.price") %></th><th><%= t("admin.books.stock") %></th><th></th></tr></thead>
+    <tbody>
+      <% @books.each do |b| %>
+        <tr>
+          <td><%= b.title %></td><td><%= b.author.name %></td><td><%= money(b.price) %></td><td><%= b.stock %></td>
+          <td class="d-flex gap-1">
+            <%= link_to t("common.edit"), edit_admin_book_path(b), class: "btn btn-sm btn-outline-secondary" %>
+            <%= button_to t("common.delete"), admin_book_path(b), method: :delete, data: { turbo_confirm: t("admin.books.delete_confirm") }, class: "btn btn-sm btn-outline-danger" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div></div>
+<%= paginate @books %>

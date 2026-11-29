@@ -1,0 +1,12 @@
+<%= t("mailers.order.greeting", name: @order.user.name) %>
+
+<%= t("mailers.order.accepted", id: @order.id) %>
+
+<% @order.order_items.includes(:book).each do |item| %>
+- <%= item.book.title %> × <%= item.quantity %> = <%= item.subtotal %> <%= t("common.currency") %>
+<% end %>
+
+<%= t("mailers.order.delivery") %>: <%= @order.delivery_cost %> <%= t("common.currency") %>
+<%= t("mailers.order.total") %>: <%= @order.total %> <%= t("common.currency") %>
+
+<%= t("mailers.order.thanks") %>

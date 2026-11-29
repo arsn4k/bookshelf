@@ -1,0 +1,10 @@
+<div class="row justify-content-center"><div class="col-md-6 col-lg-5">
+  <h1 class="h2 section-title"><%= t("auth.reset_title") %></h1>
+  <div class="card"><div class="card-body">
+    <%= errors_for resource %>
+    <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
+      <div class="mb-3"><%= f.label :email, t("auth.email"), class: "form-label" %><%= f.email_field :email, autofocus: true, class: "form-control" %></div>
+      <%= f.submit t("auth.send_instructions"), class: "btn btn-primary" %>
+    <% end %>
+  </div></div>
+</div></div>

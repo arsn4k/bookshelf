@@ -1,0 +1,36 @@
+<% content_for :title, t("catalog.title") %>
+<% filtered = %i[q category_id author_id min_price max_price page].any? { |k| params[k].present? } %>
+
+<% unless filtered %>
+  <section class="hero mb-5">
+    <div class="hero-inner">
+      <span class="hero-badge"><%= t("home.badge") %></span>
+      <h1 class="hero-title"><%= t("home.hero_title") %></h1>
+      <p class="hero-subtitle"><%= t("home.hero_subtitle") %></p>
+      <a href="#catalog" class="btn btn-light btn-lg"><%= t("home.hero_cta") %></a>
+    </div>
+  </section>
+<% end %>
+
+<h2 class="h3 section-title" id="catalog"><%= t("catalog.title") %></h2>
+
+<div class="card filter-card mb-4"><div class="card-body">
+  <%= form_with url: books_path, method: :get, class: "row g-2" do |f| %>
+    <div class="col-md-3"><%= f.search_field :q, value: params[:q], placeholder: t("catalog.search"), class: "form-control" %></div>
+    <div class="col-md-2"><%= f.select :category_id, options_from_collection_for_select(Category.order(:name), :id, :name, params[:category_id]), { include_blank: t("catalog.all_genres") }, class: "form-select" %></div>
+    <div class="col-md-2"><%= f.select :author_id, options_from_collection_for_select(Author.order(:name), :id, :name, params[:author_id]), { include_blank: t("catalog.all_authors") }, class: "form-select" %></div>
+    <div class="col-6 col-md-1"><%= f.number_field :min_price, value: params[:min_price], placeholder: t("catalog.price_from"), class: "form-control" %></div>
+    <div class="col-6 col-md-1"><%= f.number_field :max_price, value: params[:max_price], placeholder: t("catalog.price_to"), class: "form-control" %></div>
+    <div class="col-md-3 d-flex gap-2">
+      <%= f.submit t("catalog.find"), name: nil, class: "btn btn-primary" %>
+      <%= link_to t("common.reset"), books_path, class: "btn btn-outline-secondary" %>
+    </div>
+  <% end %>
+</div></div>
+
+<% if @books.empty? %>
+  <p class="text-secondary"><%= t("catalog.empty") %></p>
+<% else %>
+  <div class="row"><%= render @books %></div>
+  <%= paginate @books %>
+<% end %>

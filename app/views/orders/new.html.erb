@@ -1,0 +1,61 @@
+<% content_for :title, t("orders.checkout_title") %>
+<h1 class="h2 section-title"><%= t("orders.checkout_title") %></h1>
+<div class="row">
+  <div class="col-lg-7">
+    <div class="card"><div class="card-body">
+      <%= form_with model: @order, url: orders_path do |f| %>
+        <h2 class="h5"><%= t("orders.delivery_title") %></h2>
+        <% Order.delivery_methods.each_key do |key| %>
+          <div class="form-check">
+            <%= f.radio_button :delivery_method, key, class: "form-check-input", checked: @order.delivery_method == key %>
+            <%= f.label :delivery_method, "#{delivery_label(key)} — #{DeliveryCalculator::PRICES[key].zero? ? t('orders.free') : money(DeliveryCalculator::PRICES[key])}", value: key, class: "form-check-label" %>
+          </div>
+        <% end %>
+        <p class="small text-secondary mt-1"><%= t("orders.free_from", amount: money(DeliveryCalculator::FREE_FROM)) %></p>
+
+        <div class="mb-3 mt-3"><%= f.label :phone, t("orders.phone"), class: "form-label" %>
+          <%= f.telephone_field :phone, class: "form-control" %></div>
+        <div class="mb-3" id="address-field"><%= f.label :address, t("orders.address"), class: "form-label" %>
+          <%= f.text_field :address, class: "form-control" %></div>
+        <div class="mb-3" id="branch-field"><%= f.label :branch, t("orders.branch"), class: "form-label" %>
+          <%= f.text_field :branch, class: "form-control" %></div>
+
+        <h2 class="h5"><%= t("orders.payment_title") %></h2>
+        <% Order.payment_methods.each_key do |key| %>
+          <div class="form-check">
+            <%= f.radio_button :payment_method, key, class: "form-check-input", checked: @order.payment_method == key %>
+            <%= f.label :payment_method, payment_label(key), value: key, class: "form-check-label" %>
+          </div>
+        <% end %>
+
+        <%= f.submit t("orders.confirm"), class: "btn btn-success btn-lg mt-4" %>
+      <% end %>
+    </div></div>
+  </div>
+
+  <div class="col-lg-5 mt-4 mt-lg-0">
+    <div class="card"><div class="card-body">
+      <h2 class="h5"><%= t("orders.your_order") %></h2>
+      <% @lines.each do |line| %>
+        <div class="d-flex justify-content-between"><span><%= line.book.title %> × <%= line.quantity %></span><span><%= money(line.subtotal) %></span></div>
+      <% end %>
+      <hr>
+      <div class="d-flex justify-content-between fw-bold"><span><%= t("orders.goods") %></span><span><%= money(current_cart.total) %></span></div>
+      <small class="text-secondary"><%= t("orders.delivery_note") %></small>
+    </div></div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var radios = document.querySelectorAll('input[name="order[delivery_method]"]');
+    function toggle() {
+      var chosen = document.querySelector('input[name="order[delivery_method]"]:checked');
+      var value = chosen ? chosen.value : "pickup";
+      document.getElementById("address-field").style.display = value === "courier" ? "" : "none";
+      document.getElementById("branch-field").style.display  = value === "post_office" ? "" : "none";
+    }
+    radios.forEach(function (r) { r.addEventListener("change", toggle); });
+    toggle();
+  })();
+</script>

@@ -1,0 +1,18 @@
+<% content_for :title, t("orders.payment_page") %>
+<h1 class="h2 section-title"><%= t("orders.payment_for", id: @order.id) %></h1>
+<p class="h5"><%= t("orders.to_pay") %>: <span class="price"><%= money(@order.total) %></span></p>
+
+<% if @liqpay %>
+  <form method="post" action="<%= LiqpayForm::CHECKOUT_URL %>" accept-charset="utf-8" data-turbo="false">
+    <input type="hidden" name="data" value="<%= @liqpay.data %>">
+    <input type="hidden" name="signature" value="<%= @liqpay.signature %>">
+    <button class="btn btn-success btn-lg"><%= t("orders.pay_liqpay") %></button>
+  </form>
+<% else %>
+  <div class="alert alert-warning">
+    <%= t("orders.no_keys_html", pub: "<code>LIQPAY_PUBLIC_KEY</code>".html_safe, priv: "<code>LIQPAY_PRIVATE_KEY</code>".html_safe) %>
+  </div>
+  <% if Rails.env.development? %>
+    <%= button_to t("orders.simulate"), simulate_payment_order_path(@order), class: "btn btn-outline-success" %>
+  <% end %>
+<% end %>

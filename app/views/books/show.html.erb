@@ -1,0 +1,79 @@
+<% content_for :title, @book.title %>
+<div class="row mb-5">
+  <div class="col-md-4 mb-4 mb-md-0">
+    <% if @book.cover.attached? %>
+      <%= image_tag @book.cover, class: "book-cover cover-large", alt: @book.title %>
+    <% else %>
+      <div class="book-cover book-cover-placeholder cover-large" style="--h: <%= cover_hue(@book) %>">
+        <span class="bc-title"><%= @book.title %></span>
+        <span class="bc-author"><%= @book.author.name %></span>
+      </div>
+    <% end %>
+  </div>
+  <div class="col-md-8">
+    <h1 class="h2"><%= @book.title %></h1>
+    <p class="text-secondary"><%= @book.author.name %></p>
+    <p>
+      <% if @book.average_rating %>
+        <span class="stars"><%= stars(@book.average_rating.round) %></span>
+        <%= @book.average_rating %> (<%= @reviews.size %>)
+      <% else %>
+        <span class="text-secondary"><%= t("book.no_ratings") %></span>
+      <% end %>
+    </p>
+    <p class="price price-lg"><%= money(@book.price) %></p>
+
+    <% if @book.in_stock? %>
+      <%= form_with url: add_to_cart_path(book_id: @book.id), class: "d-flex gap-2 mb-2" do |f| %>
+        <%= f.number_field :quantity, value: 1, min: 1, max: @book.stock, class: "form-control", style: "width:90px" %>
+        <%= f.submit t("book.add_to_cart"), name: nil, class: "btn btn-primary" %>
+      <% end %>
+      <p class="small text-secondary"><%= t("book.in_stock", count: @book.stock) %></p>
+    <% else %>
+      <span class="badge text-bg-secondary mb-3"><%= t("book.out_of_stock") %></span>
+    <% end %>
+
+    <dl class="row mt-3">
+      <dt class="col-sm-4"><%= t("book.categories") %></dt><dd class="col-sm-8"><%= @book.categories.map(&:name).join(", ").presence || "—" %></dd>
+      <dt class="col-sm-4"><%= t("book.publisher") %></dt><dd class="col-sm-8"><%= @book.publisher.presence || "—" %></dd>
+      <dt class="col-sm-4"><%= t("book.year") %></dt><dd class="col-sm-8"><%= @book.year || "—" %></dd>
+      <dt class="col-sm-4"><%= t("book.language") %></dt><dd class="col-sm-8"><%= @book.language %></dd>
+      <dt class="col-sm-4"><%= t("book.pages") %></dt><dd class="col-sm-8"><%= @book.pages || "—" %></dd>
+      <dt class="col-sm-4"><%= t("book.isbn") %></dt><dd class="col-sm-8"><%= @book.isbn %></dd>
+    </dl>
+    <p><%= @book.description %></p>
+  </div>
+</div>
+
+<h2 class="h3 section-title"><%= t("book.reviews") %></h2>
+<% if user_signed_in? && @my_review.nil? %>
+  <div class="card mb-4"><div class="card-body">
+    <%= form_with model: [@book, @review] do |f| %>
+      <div class="mb-2"><%= f.label :rating, t("book.rating"), class: "form-label" %>
+        <%= f.select :rating, (1..5).to_a.reverse, {}, class: "form-select", style: "width:120px" %></div>
+      <div class="mb-2"><%= f.text_area :body, rows: 3, placeholder: t("book.review_placeholder"), class: "form-control" %></div>
+      <%= f.submit t("book.review_submit"), class: "btn btn-primary" %>
+    <% end %>
+  </div></div>
+<% elsif user_signed_in? %>
+  <p class="text-secondary"><%= t("book.already_reviewed") %></p>
+<% else %>
+  <p><%= t("book.login_to_review_html", link: link_to(t("book.login_link"), new_user_session_path)) %></p>
+<% end %>
+
+<% if @reviews.empty? %>
+  <p class="text-secondary"><%= t("book.no_reviews") %></p>
+<% end %>
+<% @reviews.each do |review| %>
+  <div class="review-card mb-2">
+    <div class="d-flex justify-content-between">
+      <strong><%= review.user.name %></strong>
+      <span class="stars"><%= stars(review.rating) %></span>
+    </div>
+    <p class="mb-1"><%= review.body %></p>
+    <small class="text-secondary"><%= l(review.created_at, format: :short) %></small>
+    <% if user_signed_in? && (current_user.admin? || review.user_id == current_user.id) %>
+      <%= button_to t("book.delete_review"), book_review_path(@book, review), method: :delete, class: "btn btn-link btn-sm text-danger p-0 ms-2", form: { class: "d-inline" } %>
+    <% end %>
+  </div>
+<% end %>

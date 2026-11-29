@@ -1,0 +1,17 @@
+<%= render "admin/shared/menu" %>
+<h1 class="h3 mb-3"><%= t("admin.messages.title") %></h1>
+<% @messages.each do |m| %>
+  <div class="review-card mb-2">
+    <div class="d-flex justify-content-between">
+      <strong><%= m.subject %></strong>
+      <small class="text-secondary"><%= l(m.created_at, format: :short) %></small>
+    </div>
+    <div class="small text-secondary"><%= m.name %> &lt;<%= m.email %>&gt;</div>
+    <p class="mb-2"><%= m.body %></p>
+    <% if m.processed? %>
+      <span class="badge-status"><%= t("admin.messages.processed") %></span>
+    <% else %>
+      <%= button_to t("admin.messages.mark"), admin_contact_message_path(m), method: :patch, class: "btn btn-sm btn-outline-success" %>
+    <% end %>
+  </div>
+<% end %>

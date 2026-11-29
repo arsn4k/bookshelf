@@ -1,0 +1,15 @@
+<%= render "admin/shared/menu" %>
+<h1 class="h3 mb-3"><%= t("admin.menu.authors") %></h1>
+<%= form_with model: [:admin, @author], class: "row g-2 mb-4" do |f| %>
+  <div class="col-md-4"><%= f.text_field :name, placeholder: t("admin.authors.name_ph"), class: "form-control" %></div>
+  <div class="col-md-5"><%= f.text_field :bio, placeholder: t("admin.authors.bio_ph"), class: "form-control" %></div>
+  <div class="col-md-3"><%= f.submit t("common.add"), class: "btn btn-primary" %></div>
+<% end %>
+<ul class="list-group">
+  <% @authors.each do |a| %>
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <%= a.name %>
+      <%= button_to t("common.delete"), admin_author_path(a), method: :delete, class: "btn btn-sm btn-outline-danger" %>
+    </li>
+  <% end %>
+</ul>

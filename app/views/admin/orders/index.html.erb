@@ -1,0 +1,19 @@
+<%= render "admin/shared/menu" %>
+<h1 class="h3 mb-3"><%= t("admin.menu.orders") %></h1>
+<div class="card"><div class="card-body p-2 p-md-3">
+  <table class="table table-sm mb-0">
+    <thead><tr><th><%= t("orders.number") %></th><th><%= t("admin.orders.customer") %></th><th><%= t("orders.date") %></th><th><%= t("orders.status") %></th><th><%= t("orders.total") %></th></tr></thead>
+    <tbody>
+      <% @orders.each do |o| %>
+        <tr>
+          <td><%= link_to "№#{o.id}", admin_order_path(o) %></td>
+          <td><%= o.user.name %></td>
+          <td><%= l(o.created_at, format: :short) %></td>
+          <td><span class="badge-status"><%= status_label(o.status) %></span></td>
+          <td><%= money(o.total) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div></div>
+<%= paginate @orders %>
