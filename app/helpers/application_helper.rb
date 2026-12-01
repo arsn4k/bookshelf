@@ -6,6 +6,21 @@ module ApplicationHelper
   def delivery_label(key) = t("delivery_methods.#{key}")
   def payment_label(key)  = t("payment_methods.#{key}")
 
+  COVER_EXTENSIONS = %w[jpg jpeg png webp].freeze
+
+  # Статична обкладинка з папки public/covers: файл називається за ISBN книги,
+  # наприклад public/covers/978-966-00-0001-0.jpg. Такі файли лежать у репозиторії,
+  # тому не зникають на хостингу з тимчасовою файловою системою.
+  def static_cover_path(book)
+    return nil unless book.isbn.to_s.match?(/\A[\w\-]+\z/)
+
+    COVER_EXTENSIONS.each do |ext|
+      name = "#{book.isbn}.#{ext}"
+      return "/covers/#{name}" if Rails.public_path.join("covers", name).file?
+    end
+    nil
+  end
+
   # Колір обкладинки-заглушки залежить від книги
   def cover_hue(book) = (book.id.to_i * 47) % 360
 

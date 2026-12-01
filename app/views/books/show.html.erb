@@ -3,6 +3,8 @@
   <div class="col-md-4 mb-4 mb-md-0">
     <% if @book.cover.attached? %>
       <%= image_tag @book.cover, class: "book-cover cover-large", alt: @book.title %>
+    <% elsif (static_cover = static_cover_path(@book)) %>
+      <%= image_tag static_cover, class: "book-cover cover-large", alt: @book.title %>
     <% else %>
       <div class="book-cover book-cover-placeholder cover-large" style="--h: <%= cover_hue(@book) %>">
         <span class="bc-title"><%= @book.title %></span>

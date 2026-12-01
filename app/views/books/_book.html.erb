@@ -3,6 +3,8 @@
     <%= link_to book, class: "book-cover-link" do %>
       <% if book.cover.attached? %>
         <%= image_tag book.cover, class: "book-cover", alt: book.title %>
+      <% elsif (static_cover = static_cover_path(book)) %>
+        <%= image_tag static_cover, class: "book-cover", alt: book.title, loading: "lazy" %>
       <% else %>
         <div class="book-cover book-cover-placeholder" style="--h: <%= cover_hue(book) %>">
           <span class="bc-title"><%= book.title %></span>
