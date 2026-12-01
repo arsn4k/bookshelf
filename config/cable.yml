@@ -1,0 +1,9 @@
+# Action Cable у проєкті не використовується (turbo-rails лише підключає його клас).
+development:
+  adapter: async
+
+test:
+  adapter: test
+
+production:
+  adapter: async
