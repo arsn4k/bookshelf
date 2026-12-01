@@ -1,0 +1,33 @@
+# Blueprint для Render (необов'язково): створює базу даних і веб-сервіс одним кліком.
+# Render → New → Blueprint → оберіть репозиторій.
+databases:
+  - name: bookshelf-db
+    plan: free
+    databaseName: bookshelf
+    user: bookshelf
+
+services:
+  - type: web
+    name: bookshelf
+    runtime: ruby
+    plan: free
+    buildCommand: bundle install && bundle exec rails assets:precompile && bundle exec rails db:migrate
+    startCommand: bundle exec puma -C config/puma.rb
+    healthCheckPath: /up
+    envVars:
+      - key: RAILS_ENV
+        value: production
+      - key: BUNDLE_WITH
+        value: production
+      - key: RAILS_SERVE_STATIC_FILES
+        value: "1"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bookshelf-db
+          property: connectionString
+      - key: SECRET_KEY_BASE
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: APP_HOST
+        sync: false

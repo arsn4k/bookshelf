@@ -21,6 +21,18 @@ module ApplicationHelper
     nil
   end
 
+  # Чи існує завантажена через адмін-панель обкладинка фізично.
+  # На хостингу з тимчасовою файловою системою файли зникають після перезапуску,
+  # а записи в базі лишаються — тоді показуємо статичну обкладинку або заглушку.
+  def stored_cover?(book)
+    return false unless book.cover.attached?
+
+    blob = book.cover.blob
+    blob.service.exist?(blob.key)
+  rescue StandardError
+    false
+  end
+
   # Колір обкладинки-заглушки залежить від книги
   def cover_hue(book) = (book.id.to_i * 47) % 360
 

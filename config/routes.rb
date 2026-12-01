@@ -1,6 +1,8 @@
 Rails.application.routes.draw do
   devise_for :users
   root "books#index"
+
+  # Перевірка працездатності (використовується хостингом)
   get "up" => "rails/health#show", as: :rails_health_check
 
   resources :books, only: %i[index show] do

@@ -1,10 +1,10 @@
 <div class="col-6 col-md-4 col-lg-3 mb-4">
   <div class="card book-card h-100">
     <%= link_to book, class: "book-cover-link" do %>
-      <% if book.cover.attached? %>
-        <%= image_tag book.cover, class: "book-cover", alt: book.title %>
-      <% elsif (static_cover = static_cover_path(book)) %>
+      <% if (static_cover = static_cover_path(book)) %>
         <%= image_tag static_cover, class: "book-cover", alt: book.title, loading: "lazy" %>
+      <% elsif stored_cover?(book) %>
+        <%= image_tag book.cover, class: "book-cover", alt: book.title %>
       <% else %>
         <div class="book-cover book-cover-placeholder" style="--h: <%= cover_hue(book) %>">
           <span class="bc-title"><%= book.title %></span>

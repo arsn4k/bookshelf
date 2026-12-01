@@ -39,3 +39,17 @@ bin/rails server
 
 Без ключів LiqPay у режимі розробки на сторінці оплати є кнопка
 «Імітувати успішну оплату».
+
+## Розгортання на Render
+Детальна інструкція — у курсовій (розділ 3.4). Коротко:
+1. `bundle lock --add-platform x86_64-linux`, створіть `.ruby-version` (версія з `ruby -v`), закомітьте `Gemfile.lock`.
+2. Завантажте проєкт на GitHub.
+3. Render → New → Blueprint (файл `render.yaml`) або вручну: PostgreSQL + Web Service.
+4. Змінні: `BUNDLE_WITH=production`, `DATABASE_URL`, `SECRET_KEY_BASE`, `RAILS_SERVE_STATIC_FILES=1`, `APP_HOST`, `ADMIN_PASSWORD`.
+5. Build: `bundle install && bundle exec rails assets:precompile && bundle exec rails db:migrate` (для першого деплою додайте `&& bundle exec rails db:seed`).
+6. Start: `bundle exec puma -C config/puma.rb`, Health check path: `/up`.
+
+## Обкладинки книг
+Файли кладуться в `public/covers/` і називаються за ISBN книги (`978-966-00-0001-0.jpg`).
+Список назв для демонстраційних книг — у `public/covers/README.txt`.
+Такі файли зберігаються в репозиторії, тому не зникають на Render.

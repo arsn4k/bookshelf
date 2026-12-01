@@ -15,6 +15,8 @@ Rails.application.configure do
   config.active_storage.service = :local
 
   config.force_ssl = ENV["FORCE_SSL"] != "0"
+  # Перевірка працездатності /up не перенаправляється на HTTPS
+  config.ssl_options = { redirect: { exclude: ->(request) { request.path == "/up" } } }
 
   config.logger = ActiveSupport::Logger.new($stdout)
   config.log_level = ENV.fetch("RAILS_LOG_LEVEL", "info")
